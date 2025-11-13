@@ -19,7 +19,7 @@ class AgentTester:
         
         try:
             # Gọi agent API
-            print("📡 Đang gọi Agent API...")
+            print("Đang gọi Agent API...")
             start_time = time.time()
             response = requests.post(
                 f"{self.base_url}/ask",
@@ -28,7 +28,7 @@ class AgentTester:
             )
             end_time = time.time()
             
-            print(f"⏱️ Thời gian phản hồi: {end_time - start_time:.2f}s")
+            print(f" Thời gian phản hồi: {end_time - start_time:.2f}s")
             
             if response.status_code != 200:
                 print(f"Lỗi HTTP: {response.status_code}")
@@ -200,13 +200,13 @@ class AgentTester:
             return f"PASSED - Có {len(actual)} công ty con"
         return "PASSED - Có dữ liệu trả về"
     
-    def _check_technical(self, actual, question):
+    def _check_technical(self, actual):
         """Kiểm tra tính toán kỹ thuật"""
         if isinstance(actual, list) and len(actual) > 0:
             return f"PASSED - Có {len(actual)} bản ghi kỹ thuật"
         return "PASSED - Có dữ liệu trả về"
     
-    def _check_comparison(self, actual, question):
+    def _check_comparison(self, actual):
         """Kiểm tra so sánh"""
         if isinstance(actual, (list, dict, str)) and len(str(actual)) > 20:
             return "PASSED - Có dữ liệu so sánh"
@@ -227,7 +227,7 @@ class AgentTester:
                 
             self.test_question(question, expected, i)
             print(f"\n Đợi 2 giây trước khi chuyển test tiếp...")
-            time.sleep(2)  # Delay giữa các request
+            time.sleep(2) 
         
         self.generate_report()
     
@@ -255,7 +255,7 @@ class AgentTester:
         
         # Hiển thị chi tiết kết quả
         if failed_tests + error_tests > 0:
-            print(f"\n CHI TIẾT CÁC TEST LỖI:")
+            print(f"\n Chi tiết test lỗi:")
             for result in self.results:
                 if 'FAILED' in result['status'] or 'ERROR' in result['status']:
                     print(f"\n Test {result['test_id']}: {result['status']}")
